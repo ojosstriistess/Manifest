@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080707">
-  <meta name="description" content="MANIFEST — La oscuridad aguarda. 18 de diciembre.">
+  <meta name="description" content="MANIFEST — La oscuridad aguarda. 20 de diciembre.">
   <title>MANIFEST — 20 de diciembre</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap');
@@ -57,6 +57,68 @@
       @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
       @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
     }
+
+    /* Cinemática de MANIFEST — sin dependencias externas. */
+    .trailer-action { margin:27px auto 0; }
+    .trailer-button { position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:58px; padding:12px 29px; color:#eee0d9; background:linear-gradient(110deg,#160b0e,#330d13 52%,#160b0e); border:1px solid #8d333c; font:600 12px/1.4 'Cinzel',Georgia,serif; letter-spacing:.19em; cursor:pointer; transition:box-shadow .35s,border-color .35s,transform .35s; }
+    .trailer-button::before,.trailer-button::after { content:''; position:absolute; width:10px; height:10px; border:1px solid #d29188; pointer-events:none; }
+    .trailer-button::before { top:-3px; left:-3px; border-right:0; border-bottom:0; }
+    .trailer-button::after { bottom:-3px; right:-3px; border-left:0; border-top:0; }
+    .trailer-button:hover { border-color:#e16d68; box-shadow:0 0 32px #9b172746,inset 0 0 24px #8e101934; transform:translateY(-2px); }
+    .trailer-button:focus-visible,.cinema-close:focus-visible,.cinema-play:focus-visible { outline:2px solid #f3b9a4; outline-offset:5px; }
+    .trailer-button svg { width:17px; height:17px; color:#dc847a; }
+    .trailer-hint { margin:13px 0 0; font-size:9px; color:#8c7774; letter-spacing:.21em; text-transform:uppercase; }
+    body.cinema-open { overflow:hidden; }
+    .cinema { position:fixed; inset:0; z-index:100; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; padding:0; margin:0; border:0; overflow:hidden; color:#eae0da; background:transparent; }
+    .cinema:not([open]) { display:none; }
+    .cinema::backdrop { background:transparent; }
+    .cinema-stage { position:absolute; inset:0; display:grid; place-items:center; background:radial-gradient(ellipse at center,#230a10 0%,#080608 58%,#000 100%); opacity:0; transition:opacity .35s; }
+    .cinema.is-opening .cinema-stage,.cinema.is-ready .cinema-stage { opacity:1; }
+    .cinema-content { width:min(94vw,calc((100dvh - 140px)*16/9),1600px); opacity:0; transform:scale(.92); transition:opacity .65s,transform .9s cubic-bezier(.2,.7,.2,1); }
+    .cinema.is-revealing .cinema-content,.cinema.is-ready .cinema-content { opacity:1; transform:scale(1); }
+    .cinema-kicker { color:#c07a73; letter-spacing:.34em; font-size:10px; margin:0 0 8px; }
+    .cinema-title { font-size:clamp(16px,3vw,29px); font-weight:500; letter-spacing:.2em; margin:0 0 15px; }
+    .cinema-screen { position:relative; aspect-ratio:16/9; background:#000; border:1px solid #73303a; box-shadow:0 0 50px #aa18252e,0 18px 90px #000; }
+    .cinema-screen video { width:100%; height:100%; display:block; object-fit:contain; background:#000; }
+    .cinema-screen:fullscreen { width:100%; height:100%; border:0; }
+    .cinema-status { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; background:radial-gradient(ellipse,#200c12e8,#050405f5); text-align:center; }
+    .cinema-status[hidden],.cinema-play[hidden] { display:none; }
+    .cinema-status p { max-width:460px; font:14px/1.6 system-ui,sans-serif; color:#d0b8b3; margin:0; }
+    .cinema-play { font:600 12px 'Cinzel',Georgia,serif; letter-spacing:.13em; color:#f5e8e0; border:1px solid #9b4650; background:#3a1019; padding:13px 21px; cursor:pointer; }
+    .cinema-caption { margin:16px 0 0; text-align:center; color:#94716d; font-size:10px; letter-spacing:.25em; }
+    .cinema-close { position:absolute; z-index:8; top:max(15px,env(safe-area-inset-top)); right:max(15px,env(safe-area-inset-right)); display:flex; align-items:center; gap:10px; background:#0d080be8; border:1px solid #6c363d; color:#dfc7c0; padding:11px 14px; cursor:pointer; font:10px 'Cinzel',Georgia,serif; letter-spacing:.14em; }
+    .cinema-close:hover { border-color:#d78b83; }
+    .cinema-close svg { width:18px;height:18px; }
+    .rift-shutter { position:absolute; inset:0; z-index:3; background:radial-gradient(ellipse at center,#260b10 0%,#10080b 30%,#030304 76%); pointer-events:none; will-change:transform; }
+    .rift-left { clip-path:polygon(0 0,52% 0,49% 14%,53% 23%,47% 38%,51% 48%,45% 57%,50% 69%,47% 79%,52% 90%,49% 100%,0 100%); }
+    .rift-right { clip-path:polygon(52% 0,100% 0,100% 100%,49% 100%,52% 90%,47% 79%,50% 69%,45% 57%,51% 48%,47% 38%,53% 23%,49% 14%); }
+    .cinema.is-revealing .rift-left,.cinema.is-ready .rift-left { transform:translateX(-110%) rotate(-4deg); transition:transform 1.05s cubic-bezier(.65,0,.22,1); }
+    .cinema.is-revealing .rift-right,.cinema.is-ready .rift-right { transform:translateX(110%) rotate(4deg); transition:transform 1.05s cubic-bezier(.65,0,.22,1); }
+    .rift-art { position:absolute; inset:0; width:100%; height:100%; z-index:4; pointer-events:none; overflow:visible; }
+    .rift-glow { fill:none; stroke:#a91127; stroke-width:15; filter:blur(10px); opacity:.8; vector-effect:non-scaling-stroke; }
+    .rift-core { fill:none; stroke:#f7a394; stroke-width:2; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 7px #ff233d); }
+    .rift-branch { fill:none; stroke:#a6303b; stroke-width:1.2; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 4px #e14146); }
+    .rift-art path { stroke-dasharray:1; stroke-dashoffset:1; }
+    .cinema.is-opening .rift-art path { animation:rift-draw .95s cubic-bezier(.3,0,.4,1) forwards; }
+    .cinema.is-opening .rift-art .rift-branch { animation-delay:.19s; animation-duration:.75s; }
+    .cinema.is-revealing .rift-art { animation:rift-vanish .85s ease forwards; }
+    .cinema.is-ready .rift-art { opacity:0; }
+    .rift-bloom { position:absolute; inset:0; z-index:5; pointer-events:none; background:radial-gradient(ellipse at 49% 50%,#e2685b50,transparent 48%); opacity:0; }
+    .cinema.is-revealing .rift-bloom { animation:rift-bloom .9s ease-out both; }
+    .rift-dust { position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden; }
+    .rift-dust i { position:absolute; left:49%; top:var(--y); width:var(--s); height:var(--s); background:#e77565; box-shadow:0 0 8px #e7424e; opacity:0; }
+    .cinema.is-revealing .rift-dust i { animation:rift-ember 1.35s var(--delay) ease-out both; }
+    .rift-whisper { position:absolute; z-index:7; left:0; right:0; bottom:10%; margin:0; text-align:center; color:#b58b85; font-size:10px; letter-spacing:.4em; opacity:0; pointer-events:none; }
+    .cinema.is-opening .rift-whisper { animation:rift-whisper 1.3s ease both; }
+    .cinema.is-revealing .rift-whisper,.cinema.is-ready .rift-whisper { opacity:0; transition:opacity .2s; }
+    @keyframes rift-draw { to { stroke-dashoffset:0; } }
+    @keyframes rift-vanish { 0% { opacity:1; } 100% { opacity:0; transform:scaleX(1.45); } }
+    @keyframes rift-bloom { 0% { opacity:0; } 22% { opacity:.65; } 100% { opacity:0; } }
+    @keyframes rift-ember { 0% { opacity:0; transform:translate(0,0) scale(.5); } 18% { opacity:.8; } 100% { opacity:0; transform:translate(var(--x),var(--dy)) scale(.25); } }
+    @keyframes rift-whisper { 0% { opacity:0; } 40%,75% { opacity:1; } 100% { opacity:0; } }
+    @media(max-width:600px) { .trailer-button { font-size:11px; padding:12px 20px; } .cinema-content { width:94vw; } .cinema-caption { font-size:8px; letter-spacing:.14em; } .cinema-close { padding:9px; } }
+    @media(max-height:480px) and (orientation:landscape) { .cinema-content { width:min(80vw,calc((100dvh - 64px)*16/9)); } .cinema-title { font-size:14px; margin-bottom:5px; } .cinema-kicker,.cinema-caption { display:none; } }
+    @media(prefers-reduced-motion:reduce) { .cinema *, .cinema *::before,.cinema *::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; } .trailer-button { transition:none; } }
   </style>
 </head>
 <body>
@@ -75,10 +137,47 @@
       <div class="unit"><span class="number" id="seconds">00</span><span class="unit-label">Segundos</span></div>
     </section>
     <p class="message" id="message">El silencio terminará pronto</p>
+
+    <div class="trailer-action">
+      <button class="trailer-button" id="open-trailer" type="button" aria-haspopup="dialog" aria-controls="manifest-cinema">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4.5 20 12 8 19.5Z"/></svg>
+        REPRODUCIR TRÁILER / LORE
+      </button>
+      <p class="trailer-hint">Capítulo I · El fin de Orígenes</p>
+    </div>
   </main>
   <footer><span class="sigil">✦</span> Lo que yace en la oscuridad, será revelado <span class="sigil">✦</span></footer>
+
+  <dialog class="cinema" id="manifest-cinema" aria-labelledby="cinema-title">
+    <div class="cinema-stage">
+      <div class="cinema-content" id="cinema-content" inert>
+        <p class="cinema-kicker">MANIFEST · ARCHIVO I</p>
+        <h2 class="cinema-title" id="cinema-title">EL FIN DE ORÍGENES</h2>
+        <div class="cinema-screen">
+          <!-- Cambia trailer.mp4 aquí si tu archivo tiene otro nombre o una URL directa de vídeo. -->
+          <video id="manifest-video" controls playsinline preload="none" data-src="trailer.mp4" aria-label="Tráiler de MANIFEST"></video>
+          <div class="cinema-status" id="cinema-status" hidden>
+            <p id="cinema-status-text" role="status"></p>
+            <button class="cinema-play" id="cinema-play" type="button">▶ Reproducir vídeo</button>
+          </div>
+        </div>
+        <p class="cinema-caption">Lo que yace en la oscuridad, será revelado.</p>
+      </div>
+    </div>
+    <div class="rift-shutter rift-left" aria-hidden="true"></div>
+    <div class="rift-shutter rift-right" aria-hidden="true"></div>
+    <svg class="rift-art" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path class="rift-glow" pathLength="1" d="M520 0 L490 140 L530 230 L470 380 L510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
+      <path class="rift-core" pathLength="1" d="M520 0 L490 140 L530 230 L470 380 L510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
+      <path class="rift-branch" pathLength="1" d="M530 230 L650 190 L700 90 L830 65 M650 190 L715 260 L810 280 M470 380 L370 345 L315 250 L220 205 M370 345 L255 365 L175 320 M510 480 L650 440 L725 490 L880 410 M650 440 L695 350 M450 570 L310 600 L235 555 L100 635 M310 600 L270 735 L185 780 M500 690 L625 720 L690 835 L825 870 M625 720 L745 690 M470 790 L390 850 L315 840 L240 950 M520 900 L620 940 L660 1000"/>
+    </svg>
+    <div class="rift-bloom" aria-hidden="true"></div>
+    <div class="rift-dust" id="rift-dust" aria-hidden="true"></div>
+    <p class="rift-whisper" aria-hidden="true">LA REALIDAD SE FRAGMENTA</p>
+    <button class="cinema-close" id="close-trailer" type="button" aria-label="Cerrar cinemática" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg> CERRAR</button>
+  </dialog>
   <script>
-    // Cuenta regresiva hasta el 18 de diciembre de 2026 a las 00:00, hora de México central.
+    // Cuenta regresiva hasta el 20 de diciembre de 2026 a las 00:00, hora de México central.
     const target = new Date('2026-12-20T00:00:00-06:00').getTime();
     const pad = n => String(n).padStart(2, '0');
     function updateCountdown() {
@@ -99,6 +198,95 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Control del portal y del reproductor. El vídeo solo se carga al abrirlo.
+    (() => {
+      const cinema = document.getElementById('manifest-cinema');
+      const opener = document.getElementById('open-trailer');
+      const closer = document.getElementById('close-trailer');
+      const content = document.getElementById('cinema-content');
+      const video = document.getElementById('manifest-video');
+      const status = document.getElementById('cinema-status');
+      const statusText = document.getElementById('cinema-status-text');
+      const retry = document.getElementById('cinema-play');
+      const dust = document.getElementById('rift-dust');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let timers = [], session = 0;
+      for (let i=0;i<48;i++) {
+        const ember = document.createElement('i');
+        ember.style.setProperty('--y', `${8+Math.random()*84}%`);
+        ember.style.setProperty('--s', `${1+Math.random()*3}px`);
+        ember.style.setProperty('--x', `${(i%2?1:-1)*(12+Math.random()*52)}vw`);
+        ember.style.setProperty('--dy', `${(Math.random()-.5)*42}vh`);
+        ember.style.setProperty('--delay', `${Math.random()*.28}s`);
+        dust.append(ember);
+      }
+      const later = (fn,ms) => timers.push(setTimeout(fn,ms));
+      function showStatus(message,canRetry=true) {
+        statusText.textContent=message;
+        retry.hidden=!canRetry;
+        status.hidden=false;
+      }
+      async function playVideo() {
+        const current=session;
+        if (!cinema.open) return;
+        status.hidden=true;
+        try { await video.play(); }
+        catch (error) {
+          if (!cinema.open || current!==session) return;
+          if (video.error || error.name==='NotSupportedError') {
+            showStatus('El tráiler no está disponible. Comprueba que el archivo de vídeo existe y que su formato es compatible.',false);
+          } else {
+            showStatus('Pulsa reproducir para comenzar la historia.');
+          }
+        }
+      }
+      function openCinema() {
+        if (cinema.open) return;
+        session++;
+        status.hidden=true;
+        content.inert=true;
+        cinema.className='cinema';
+        cinema.showModal();
+        document.body.classList.add('cinema-open');
+        cinema.classList.add('is-opening');
+        if (!video.getAttribute('src')) video.src=video.dataset.src;
+        video.preload='auto';
+        video.load();
+        const reveal=()=> {
+          if (!cinema.open) return;
+          cinema.classList.add('is-revealing');
+          later(()=> {
+            if (!cinema.open) return;
+            cinema.classList.add('is-ready');
+            content.inert=false;
+            playVideo();
+          },reducedMotion.matches?0:900);
+        };
+        later(reveal,reducedMotion.matches?0:1150);
+      }
+      function cleanup() {
+        session++;
+        timers.forEach(clearTimeout); timers=[];
+        video.pause();
+        try { video.currentTime=0; } catch (_) {}
+        video.removeAttribute('src');
+        video.load();
+        status.hidden=true;
+        content.inert=true;
+        cinema.className='cinema';
+        document.body.classList.remove('cinema-open');
+        opener.focus({preventScroll:true});
+      }
+      opener.addEventListener('click',openCinema);
+      closer.addEventListener('click',()=>cinema.close());
+      cinema.addEventListener('close',cleanup);
+      retry.addEventListener('click',playVideo);
+      video.addEventListener('error',()=> {
+        if (cinema.open && cinema.classList.contains('is-ready')) showStatus('No se pudo cargar el tráiler. Revisa el archivo de vídeo o su dirección.',false);
+      });
+      video.addEventListener('playing',()=> { if(cinema.open) status.hidden=true; });
+    })();
   </script>
 </body>
 </html>
