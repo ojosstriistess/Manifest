@@ -89,33 +89,54 @@
     .cinema-close { position:absolute; z-index:8; top:max(15px,env(safe-area-inset-top)); right:max(15px,env(safe-area-inset-right)); display:flex; align-items:center; gap:10px; background:#0d080be8; border:1px solid #6c363d; color:#dfc7c0; padding:11px 14px; cursor:pointer; font:10px 'Cinzel',Georgia,serif; letter-spacing:.14em; }
     .cinema-close:hover { border-color:#d78b83; }
     .cinema-close svg { width:18px;height:18px; }
-    .rift-shutter { position:absolute; inset:0; z-index:3; background:radial-gradient(ellipse at center,#260b10 0%,#10080b 30%,#030304 76%); pointer-events:none; will-change:transform; }
+    /* Secuencia: fractura, apertura progresiva, impacto y revelación. */
+    .cinema-camera { position:absolute; inset:0; overflow:hidden; }
+    .rift-energy { position:absolute; inset:0; z-index:2; pointer-events:none; background:radial-gradient(ellipse at 50% 50%,#ffd5a3 0%,#f25445 7%,#8c0e22 23%,#22040e 52%,#080205 75%); opacity:0; }
+    .cinema.is-splitting .rift-energy { animation:energy-rise 2.6s ease-in both; }
+    .cinema.is-revealing .rift-energy { animation:energy-out .65s ease-out both; }
+    .cinema.is-ready .rift-energy { opacity:0; }
+    .rift-shutter { position:absolute; inset:-2%; z-index:3; background:radial-gradient(ellipse at 50% 50%,#240c13 0%,#10080b 28%,#030304 72%); pointer-events:none; will-change:transform; }
     .rift-left { clip-path:polygon(0 0,52% 0,49% 14%,53% 23%,47% 38%,51% 48%,45% 57%,50% 69%,47% 79%,52% 90%,49% 100%,0 100%); }
     .rift-right { clip-path:polygon(52% 0,100% 0,100% 100%,49% 100%,52% 90%,47% 79%,50% 69%,45% 57%,51% 48%,47% 38%,53% 23%,49% 14%); }
-    .cinema.is-revealing .rift-left,.cinema.is-ready .rift-left { transform:translateX(-110%) rotate(-4deg); transition:transform 1.05s cubic-bezier(.65,0,.22,1); }
-    .cinema.is-revealing .rift-right,.cinema.is-ready .rift-right { transform:translateX(110%) rotate(4deg); transition:transform 1.05s cubic-bezier(.65,0,.22,1); }
-    .rift-art { position:absolute; inset:0; width:100%; height:100%; z-index:4; pointer-events:none; overflow:visible; }
-    .rift-glow { fill:none; stroke:#a91127; stroke-width:15; filter:blur(10px); opacity:.8; vector-effect:non-scaling-stroke; }
-    .rift-core { fill:none; stroke:#f7a394; stroke-width:2; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 7px #ff233d); }
-    .rift-branch { fill:none; stroke:#a6303b; stroke-width:1.2; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 4px #e14146); }
+    .rift-half { position:absolute; inset:0; z-index:3; pointer-events:none; will-change:transform; }
+    .rift-half .rift-art { position:absolute; inset:-2%; width:104%; height:104%; overflow:visible; }
+    .rift-half-left { --dir:-1; } .rift-half-right { --dir:1; }
+    .cinema.is-splitting .rift-half { animation:rift-spread 2.6s cubic-bezier(.45,.05,.5,1) both; }
+    .cinema.is-revealing .rift-half { animation:rift-release .8s cubic-bezier(.18,.7,.2,1) both; }
+    .cinema.is-ready .rift-half { visibility:hidden; }
+    .rift-glow { fill:none; stroke:#cc1937; stroke-width:18; filter:blur(9px); opacity:.85; vector-effect:non-scaling-stroke; }
+    .rift-core { fill:none; stroke:#ffb8a2; stroke-width:2.2; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 7px #ff233d); }
+    .rift-branch { fill:none; stroke:#b3484e; stroke-width:1.2; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 4px #e14146); }
     .rift-art path { stroke-dasharray:1; stroke-dashoffset:1; }
-    .cinema.is-opening .rift-art path { animation:rift-draw .95s cubic-bezier(.3,0,.4,1) forwards; }
-    .cinema.is-opening .rift-art .rift-branch { animation-delay:.19s; animation-duration:.75s; }
-    .cinema.is-revealing .rift-art { animation:rift-vanish .85s ease forwards; }
-    .cinema.is-ready .rift-art { opacity:0; }
-    .rift-bloom { position:absolute; inset:0; z-index:5; pointer-events:none; background:radial-gradient(ellipse at 49% 50%,#e2685b50,transparent 48%); opacity:0; }
-    .cinema.is-revealing .rift-bloom { animation:rift-bloom .9s ease-out both; }
+    .cinema.is-opening .rift-art path { animation:rift-draw 1.5s cubic-bezier(.25,.1,.45,1) forwards; }
+    .cinema.is-opening .rift-art .rift-branch { animation-delay:.4s; animation-duration:1.15s; }
+    .rift-bloom { position:absolute; inset:0; z-index:5; pointer-events:none; background:radial-gradient(ellipse at 50% 50%,#fff1d9, #ffb2a1 28%, #e7a09b 65%, #dba2a1); opacity:0; }
+    .cinema.is-revealing .rift-bloom { animation:rift-flash .85s ease-out both; }
     .rift-dust { position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden; }
-    .rift-dust i { position:absolute; left:49%; top:var(--y); width:var(--s); height:var(--s); background:#e77565; box-shadow:0 0 8px #e7424e; opacity:0; }
-    .cinema.is-revealing .rift-dust i { animation:rift-ember 1.35s var(--delay) ease-out both; }
-    .rift-whisper { position:absolute; z-index:7; left:0; right:0; bottom:10%; margin:0; text-align:center; color:#b58b85; font-size:10px; letter-spacing:.4em; opacity:0; pointer-events:none; }
-    .cinema.is-opening .rift-whisper { animation:rift-whisper 1.3s ease both; }
-    .cinema.is-revealing .rift-whisper,.cinema.is-ready .rift-whisper { opacity:0; transition:opacity .2s; }
+    .rift-dust i { position:absolute; left:50%; top:var(--y); width:var(--s); height:var(--s); background:#ff9e75; box-shadow:0 0 9px #e7424e; opacity:0; }
+    .cinema.is-splitting .rift-dust i { animation:rift-ember 1.8s var(--delay) ease-out infinite; }
+    .cinema.is-revealing .rift-dust i { animation:rift-burst 1s var(--delay) ease-out both; }
+    .cinema.is-ready .rift-dust { visibility:hidden; }
+    .rift-whisper { position:absolute; z-index:7; left:0; right:0; bottom:10%; margin:0; text-align:center; color:#d6a29a; text-shadow:0 0 18px #000; font-size:clamp(8px,1.5vw,11px); letter-spacing:.4em; opacity:0; pointer-events:none; }
+    .cinema.is-opening .rift-whisper { animation:rift-whisper 4.15s ease both; }
+    .cinema.is-revealing .rift-whisper,.cinema.is-ready .rift-whisper { opacity:0; animation:none; }
+    .cinema.is-splitting .cinema-camera { animation:camera-rumble .31s linear infinite; }
+    .cinema.is-straining .cinema-camera { animation:camera-strain .23s linear infinite; }
+    .cinema.is-revealing .cinema-camera { animation:camera-impact .85s ease-out both; }
+    .cinema.is-ready .cinema-camera { animation:none; }
     @keyframes rift-draw { to { stroke-dashoffset:0; } }
-    @keyframes rift-vanish { 0% { opacity:1; } 100% { opacity:0; transform:scaleX(1.45); } }
-    @keyframes rift-bloom { 0% { opacity:0; } 22% { opacity:.65; } 100% { opacity:0; } }
-    @keyframes rift-ember { 0% { opacity:0; transform:translate(0,0) scale(.5); } 18% { opacity:.8; } 100% { opacity:0; transform:translate(var(--x),var(--dy)) scale(.25); } }
-    @keyframes rift-whisper { 0% { opacity:0; } 40%,75% { opacity:1; } 100% { opacity:0; } }
+    @keyframes rift-spread { 0% { transform:translateX(0); } 20% { transform:translateX(calc(var(--dir)*1.2%)); } 48% { transform:translateX(calc(var(--dir)*4%)); } 70% { transform:translateX(calc(var(--dir)*8%)); } 100% { transform:translateX(calc(var(--dir)*21%)); } }
+    @keyframes rift-release { from { transform:translateX(calc(var(--dir)*21%)); } to { transform:translateX(calc(var(--dir)*105%)); } }
+    @keyframes energy-rise { 0% {opacity:.16;} 45% {opacity:.55;} 100% {opacity:1;} }
+    @keyframes energy-out { from {opacity:1;} to {opacity:0;} }
+    @keyframes rift-flash { 0% {opacity:0;} 16% {opacity:.82;} 100% {opacity:0;} }
+    @keyframes rift-ember { 0% {opacity:0;transform:translate(0,0) scale(.5);} 22% {opacity:.85;} 100% {opacity:0;transform:translate(calc(var(--x)*.55),var(--dy)) scale(.3);} }
+    @keyframes rift-burst { 0% {opacity:.8;transform:translate(0,0);} 100% {opacity:0;transform:translate(var(--x),var(--dy)) scale(.2);} }
+    @keyframes rift-whisper { 0%,12% {opacity:0;} 28%,80% {opacity:1;} 100% {opacity:0;} }
+    @keyframes camera-rumble { 0%,100% {transform:scale(1.02) translate(0,0);} 25% {transform:scale(1.02) translate(-1px,2px);} 50% {transform:scale(1.02) translate(2px,-1px);} 75% {transform:scale(1.02) translate(-2px,-1px);} }
+    @keyframes camera-strain { 0%,100% {transform:scale(1.035) translate(0,0);} 20% {transform:scale(1.035) translate(-4px,2px);} 40% {transform:scale(1.035) translate(3px,-4px);} 60% {transform:scale(1.035) translate(-3px,-2px);} 80% {transform:scale(1.035) translate(4px,3px);} }
+    @keyframes camera-impact { 0% {transform:scale(1.035);} 10% {transform:scale(1.05) translate(-9px,6px);} 22% {transform:scale(1.05) translate(7px,-5px);} 36% {transform:scale(1.04) translate(-5px,-3px);} 52% {transform:scale(1.025) translate(3px,2px);} 70% {transform:scale(1.01) translate(-1px,1px);} 100% {transform:none;} }
+    @media(prefers-reduced-motion:reduce) { .cinema .rift-bloom,.cinema .rift-energy,.cinema .rift-half,.cinema .rift-dust,.cinema .rift-whisper { display:none; } .cinema .cinema-camera { animation:none !important; } }
     @media(max-width:600px) { .trailer-button { font-size:11px; padding:12px 20px; } .cinema-content { width:94vw; } .cinema-caption { font-size:8px; letter-spacing:.14em; } .cinema-close { padding:9px; } }
     @media(max-height:480px) and (orientation:landscape) { .cinema-content { width:min(80vw,calc((100dvh - 64px)*16/9)); } .cinema-title { font-size:14px; margin-bottom:5px; } .cinema-kicker,.cinema-caption { display:none; } }
     @media(prefers-reduced-motion:reduce) { .cinema *, .cinema *::before,.cinema *::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; } .trailer-button { transition:none; } }
@@ -149,6 +170,7 @@
   <footer><span class="sigil">✦</span> Lo que yace en la oscuridad, será revelado <span class="sigil">✦</span></footer>
 
   <dialog class="cinema" id="manifest-cinema" aria-labelledby="cinema-title">
+    <div class="cinema-camera">
     <div class="cinema-stage">
       <div class="cinema-content" id="cinema-content" inert>
         <p class="cinema-kicker">MANIFEST · ARCHIVO I</p>
@@ -164,16 +186,31 @@
         <p class="cinema-caption">Lo que yace en la oscuridad, será revelado.</p>
       </div>
     </div>
-    <div class="rift-shutter rift-left" aria-hidden="true"></div>
-    <div class="rift-shutter rift-right" aria-hidden="true"></div>
-    <svg class="rift-art" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-      <path class="rift-glow" pathLength="1" d="M520 0 L490 140 L530 230 L470 380 L510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
-      <path class="rift-core" pathLength="1" d="M520 0 L490 140 L530 230 L470 380 L510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
-      <path class="rift-branch" pathLength="1" d="M530 230 L650 190 L700 90 L830 65 M650 190 L715 260 L810 280 M470 380 L370 345 L315 250 L220 205 M370 345 L255 365 L175 320 M510 480 L650 440 L725 490 L880 410 M650 440 L695 350 M450 570 L310 600 L235 555 L100 635 M310 600 L270 735 L185 780 M500 690 L625 720 L690 835 L825 870 M625 720 L745 690 M470 790 L390 850 L315 840 L240 950 M520 900 L620 940 L660 1000"/>
-    </svg>
+    <div class="rift-energy" aria-hidden="true"></div>
+    <div class="rift-half rift-half-left" aria-hidden="true">
+      <div class="rift-shutter rift-left"></div>
+      <svg class="rift-art" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path class="rift-glow" pathLength="1" d="M510 480 L470 380 L530 230 L490 140 L520 0"/>
+        <path class="rift-glow" pathLength="1" d="M510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
+        <path class="rift-core" pathLength="1" d="M510 480 L470 380 L530 230 L490 140 L520 0"/>
+        <path class="rift-core" pathLength="1" d="M510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
+        <path class="rift-branch" pathLength="1" d="M470 380 L370 345 L315 250 L220 205 M370 345 L255 365 L175 320 M450 570 L310 600 L235 555 L100 635 M310 600 L270 735 L185 780 M470 790 L390 850 L315 840 L240 950"/>
+      </svg>
+    </div>
+    <div class="rift-half rift-half-right" aria-hidden="true">
+      <div class="rift-shutter rift-right"></div>
+      <svg class="rift-art" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path class="rift-glow" pathLength="1" d="M510 480 L470 380 L530 230 L490 140 L520 0"/>
+        <path class="rift-glow" pathLength="1" d="M510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
+        <path class="rift-core" pathLength="1" d="M510 480 L470 380 L530 230 L490 140 L520 0"/>
+        <path class="rift-core" pathLength="1" d="M510 480 L450 570 L500 690 L470 790 L520 900 L490 1000"/>
+        <path class="rift-branch" pathLength="1" d="M530 230 L650 190 L700 90 L830 65 M650 190 L715 260 L810 280 M510 480 L650 440 L725 490 L880 410 M650 440 L695 350 M500 690 L625 720 L690 835 L825 870 M625 720 L745 690 M520 900 L620 940 L660 1000"/>
+      </svg>
+    </div>
     <div class="rift-bloom" aria-hidden="true"></div>
     <div class="rift-dust" id="rift-dust" aria-hidden="true"></div>
     <p class="rift-whisper" aria-hidden="true">LA REALIDAD SE FRAGMENTA</p>
+    </div>
     <button class="cinema-close" id="close-trailer" type="button" aria-label="Cerrar cinemática" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg> CERRAR</button>
   </dialog>
   <script>
@@ -211,7 +248,38 @@
       const retry = document.getElementById('cinema-play');
       const dust = document.getElementById('rift-dust');
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      let timers = [], session = 0;
+      let timers = [], session = 0, sound = null;
+      // Retumbe sintetizado: no requiere archivos de audio adicionales.
+      function startRumble() {
+        if (reducedMotion.matches) return;
+        try {
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          if (!Audio) return;
+          const ctx = new Audio();
+          const t = ctx.currentTime;
+          const master = ctx.createGain();
+          master.gain.value = .48;
+          const compressor = ctx.createDynamicsCompressor();
+          compressor.threshold.value = -18;
+          master.connect(compressor); compressor.connect(ctx.destination);
+          const buffer = ctx.createBuffer(1,Math.ceil(ctx.sampleRate*5.4),ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let last = 0;
+          for(let i=0;i<data.length;i++) { last=(last+.025*(Math.random()*2-1))/1.025; data[i]=last*3.4; }
+          const noise = ctx.createBufferSource(); noise.buffer=buffer;
+          const low = ctx.createBiquadFilter(); low.type='lowpass'; low.frequency.setValueAtTime(75,t); low.frequency.linearRampToValueAtTime(190,t+4.15);
+          const rumble = ctx.createGain(); rumble.gain.setValueAtTime(0,t); rumble.gain.linearRampToValueAtTime(.3,t+1.5); rumble.gain.linearRampToValueAtTime(.85,t+4.1); rumble.gain.exponentialRampToValueAtTime(.001,t+5.15);
+          noise.connect(low); low.connect(rumble); rumble.connect(master); noise.start(t);
+          const bass=ctx.createOscillator(); bass.type='triangle'; bass.frequency.setValueAtTime(44,t); bass.frequency.linearRampToValueAtTime(58,t+4.1); bass.frequency.exponentialRampToValueAtTime(32,t+4.7);
+          const bassGain=ctx.createGain(); bassGain.gain.setValueAtTime(.001,t); bassGain.gain.linearRampToValueAtTime(.12,t+1.5); bassGain.gain.linearRampToValueAtTime(.42,t+4.12); bassGain.gain.exponentialRampToValueAtTime(.001,t+5);
+          bass.connect(bassGain); bassGain.connect(master); bass.start(t); bass.stop(t+5.1);
+          const boom=ctx.createOscillator(); boom.type='sine'; boom.frequency.setValueAtTime(105,t+4.13); boom.frequency.exponentialRampToValueAtTime(35,t+4.75);
+          const boomGain=ctx.createGain(); boomGain.gain.setValueAtTime(.001,t+4.13); boomGain.gain.linearRampToValueAtTime(.65,t+4.16); boomGain.gain.exponentialRampToValueAtTime(.001,t+5);
+          boom.connect(boomGain); boomGain.connect(master); boom.start(t+4.13); boom.stop(t+5.05);
+          sound=ctx; ctx.resume().catch(()=>{});
+        } catch (_) { /* La cinemática visual funciona sin audio. */ }
+      }
+      function stopRumble() { if(sound) { const ctx=sound; sound=null; ctx.close().catch(()=>{}); } }
       for (let i=0;i<48;i++) {
         const ember = document.createElement('i');
         ember.style.setProperty('--y', `${8+Math.random()*84}%`);
@@ -250,6 +318,8 @@
         cinema.showModal();
         document.body.classList.add('cinema-open');
         cinema.classList.add('is-opening');
+        startRumble();
+        later(stopRumble,5400);
         if (!video.getAttribute('src')) video.src=video.dataset.src;
         video.preload='auto';
         video.load();
@@ -261,13 +331,18 @@
             cinema.classList.add('is-ready');
             content.inert=false;
             playVideo();
-          },reducedMotion.matches?0:900);
+          },reducedMotion.matches?0:850);
         };
-        later(reveal,reducedMotion.matches?0:1150);
+        if (reducedMotion.matches) { reveal(); } else {
+          later(()=>cinema.classList.add('is-splitting'),1550);
+          later(()=>cinema.classList.add('is-straining'),3100);
+          later(reveal,4150);
+        }
       }
       function cleanup() {
         session++;
         timers.forEach(clearTimeout); timers=[];
+        stopRumble();
         video.pause();
         try { video.currentTime=0; } catch (_) {}
         video.removeAttribute('src');
